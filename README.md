@@ -166,7 +166,6 @@ Add screenshots of:
 
 Amaan Khan
 
-RGPV University
 
 ---
 
