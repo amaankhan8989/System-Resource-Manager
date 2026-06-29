@@ -16,7 +16,7 @@ class SystemMonitor:
 
     def get_cpu_usage(self) -> float:
         """Returns current CPU usage percentage."""
-        return round(psutil.cpu_percent(interval=1), 1)
+        return round(psutil.cpu_percent(interval=None), 1)
 
     def get_memory_usage(self) -> dict:
         """Returns memory information."""

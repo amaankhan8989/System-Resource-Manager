@@ -21,7 +21,7 @@ class ResourceGraph:
             ORDER BY id
         """)
 
-        data = cursor.fetchall()
+        data = cursor.fetchall()[-20:]
 
         connection.close()
 
@@ -39,6 +39,8 @@ class ResourceGraph:
         plt.plot(
             timestamps,
             cpu,
+            marker="o",
+            markersize=4,
             label="CPU Usage (%)",
             linewidth=2
         )
@@ -46,6 +48,8 @@ class ResourceGraph:
         plt.plot(
             timestamps,
             ram,
+            marker="o",
+            markersize=4,
             label="RAM Usage (%)",
             linewidth=2
         )
@@ -53,6 +57,8 @@ class ResourceGraph:
         plt.plot(
             timestamps,
             disk,
+            marker="o",
+            markersize=4,
             label="Disk Usage (%)",
             linewidth=2
         )
@@ -63,7 +69,11 @@ class ResourceGraph:
 
         plt.ylabel("Usage (%)")
 
-        plt.xticks(rotation=45)
+        plt.xticks(
+            range(0, len(timestamps), 2),
+            timestamps[::2],
+            rotation=45
+        )
 
         plt.grid(True)
 

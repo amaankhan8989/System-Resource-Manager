@@ -29,13 +29,19 @@ class Dashboard(QWidget):
         self.graph = ResourceGraph()
 
         self.setWindowTitle("AI System Resource Monitor")
-        self.resize(700, 700)
+        self.resize(850, 800)
 
         layout = QVBoxLayout()
+        layout.setSpacing(12)
+        layout.setContentsMargins(15,15,15,15)
 
         title = QLabel("AI SYSTEM RESOURCE MONITOR")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title.setStyleSheet("font-size:24px;font-weight:bold;")
+        title.setStyleSheet("""
+            font-size:28px;
+            font-weight:bold;
+            padding:10px;
+            """)
         layout.addWidget(title)
 
         # CPU
@@ -59,12 +65,21 @@ class Dashboard(QWidget):
         layout.addWidget(self.disk_label)
         layout.addWidget(self.disk_bar)
 
-        # PROCESS LIST
-        layout.addWidget(QLabel("Top Running Processes"))
+        # ===================== SYSTEM HEALTH =====================
 
-        self.process_list = QListWidget()
+        self.health_label = QLabel("🟢 System Status: Healthy")
 
-        layout.addWidget(self.process_list)
+        self.health_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.health_label.setStyleSheet("""
+            font-size:18px;
+            font-weight:bold;
+            padding:8px;
+            border:2px solid gray;
+            border-radius:8px;
+        """)
+
+        layout.addWidget(self.health_label)
 
         # AI Question
 
@@ -99,7 +114,8 @@ class Dashboard(QWidget):
 
         self.answer.setReadOnly(True)
 
-        layout.addWidget(self.answer)
+        self.answer.setMinimumHeight(320)
+        layout.addWidget(self.answer, 1)
 
         self.setLayout(layout)
 
@@ -136,15 +152,16 @@ class Dashboard(QWidget):
         self.disk_label.setText(f"Disk Usage : {disk}%")
         self.disk_bar.setValue(int(disk))
 
-        self.process_list.clear()
+        # Overall Health
 
-        for process in self.process_monitor.get_top_processes():
+        if cpu < 50 and ram < 70:
+            self.health_label.setText("🟢 System Status: Healthy")
 
-            self.process_list.addItem(
-                f"{process['name']} | "
-                f"CPU {process['cpu']}% | "
-                f"RAM {process['memory']}%"
-            )
+        elif cpu < 80 and ram < 85:
+            self.health_label.setText("🟡 System Status: Moderate Load")
+
+        else:
+            self.health_label.setText("🔴 System Status: High Load")
 
     def log_data(self):
 
