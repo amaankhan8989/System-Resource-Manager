@@ -1,0 +1,5 @@
+PyQt6>=6.7.0
+psutil>=7.0.0
+plotly>=6.0.0
+pandas>=2.2.0
+ollama>=0.5.0
